@@ -1,0 +1,138 @@
+:root{
+  --bg:#0f1722;
+  --accent:#06b6d4;
+  --muted:rgba(255,255,255,0.85);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial; background:var(--bg); color:var(--muted);display:flex;align-items:center;justify-content:center;padding:24px}
+
+/* Site background (slider area) uses background 2.gif — place the file `background 2.gif` alongside index.html */
+body{
+  background-image: url('background 2.gif');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.slider{width:100%;max-width:960px;height:56vh;min-height:300px;background:transparent;position:relative;overflow:hidden;border-radius:12px;box-shadow:0 10px 30px rgba(2,6,23,.6)}
+
+/* Landing screen */
+.landing{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:40}
+.landing{
+  /* Landing uses background 1.gif under a semi-opaque gradient overlay */
+  background-image: linear-gradient(180deg, rgba(2,6,23,0.6), rgba(2,6,23,0.7)), url('background 1.gif');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.landing-inner{max-width:640px;text-align:center;color:var(--muted);padding:36px;border-radius:12px;max-height:90vh;overflow-y:auto}
+.landing h1{font-size:2.2rem;margin-bottom:6px}
+.landing p{margin-bottom:18px;opacity:.9}
+.enter{background:var(--accent);color:#062024;border:0;padding:12px 20px;border-radius:8px;font-weight:600;cursor:pointer}
+.enter:active{transform:translateY(1px)}
+
+/* Yes/No image buttons on landing (circular, larger) */
+.landing .choice-buttons{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);display:flex;gap:22px;justify-content:center}
+.img-btn{background:transparent;border:0;padding:10px 12px;cursor:pointer;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;width:240px;height:auto;overflow:visible;position:relative}
+.img-btn img{width:220px;height:140px;object-fit:cover;display:block;border-radius:8px}
+.img-btn.yes, .img-btn.no{
+  width:240px;height:auto;border-radius:12px;padding:10px 0 14px;display:inline-grid;place-items:center;
+  background:transparent;
+  border:none;
+}
+.btn-text{display:block;margin-top:12px;color:var(--muted);font-weight:800;font-size:20px;text-align:center;position:static;transform:none;z-index:auto;pointer-events:auto;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;letter-spacing:0.2px}
+.img-btn.yes .btn-text{color:var(--muted)}
+.img-btn.no .btn-text{color:var(--muted);text-shadow:none}
+.img-btn:focus{outline:4px solid rgba(255,193,7,0.18);outline-offset:6px}
+.img-btn.yes:hover,.img-btn.no:hover{opacity:0.8}
+.img-btn.yes:active,.img-btn.no:active{opacity:0.7}
+
+@media (max-width:480px){
+  .img-btn, .img-btn.yes, .img-btn.no{width:180px;height:auto;padding:8px}
+  .img-btn img{width:140px;height:88px}
+  .btn-text{font-size:16px}
+}
+
+/* Utility hide */
+.hidden{display:none !important}
+
+/* Confirmation overlay shown after clicking No on landing */
+.confirm{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:45}
+.confirm{background-image: linear-gradient(180deg, rgba(2,6,23,0.3), rgba(2,6,23,0.4)), url('background 1.jpg');background-size:cover;background-position:center;background-repeat:no-repeat}
+.confirm-inner{max-width:640px;text-align:center;color:var(--muted);padding:36px;border-radius:12px;background:rgba(2,6,23,0.28);backdrop-filter:blur(6px);max-height:90vh;overflow-y:auto}
+
+/* Second confirmation overlay */
+#confirm-2{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:45}
+#confirm-2{background-image: linear-gradient(180deg, rgba(2,6,23,0.3), rgba(2,6,23,0.4)), url('background 1.jpg');background-size:cover;background-position:center;background-repeat:no-repeat}
+
+/* Third confirmation overlay */
+#confirm-3{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:45}
+#confirm-3{background-image: linear-gradient(180deg, rgba(2,6,23,0.3), rgba(2,6,23,0.4)), url('background 1.jpg');background-size:cover;background-position:center;background-repeat:no-repeat}
+
+/* Fourth confirmation overlay */
+#confirm-4{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:45}
+#confirm-4{background-image: linear-gradient(180deg, rgba(2,6,23,0.3), rgba(2,6,23,0.4)), url('background 1.jpg');background-size:cover;background-position:center;background-repeat:no-repeat}
+
+/* Fifth confirmation overlay */
+#confirm-5{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:45}
+#confirm-5{background-image: linear-gradient(180deg, rgba(2,6,23,0.3), rgba(2,6,23,0.4)), url('background 1.jpg');background-size:cover;background-position:center;background-repeat:no-repeat}
+.confirm h2{font-size:1.8rem;margin-bottom:8px}
+.confirm p{margin-bottom:16px;opacity:.95}
+#confirm-2 h2{font-size:1.8rem;margin-bottom:8px}
+#confirm-2 p{margin-bottom:16px;opacity:.95}
+#confirm-3 h2{font-size:1.8rem;margin-bottom:8px}
+#confirm-3 p{margin-bottom:16px;opacity:.95}
+#confirm-4 h2{font-size:1.8rem;margin-bottom:8px}
+#confirm-4 p{margin-bottom:16px;opacity:.95}
+#confirm-5 h2{font-size:1.8rem;margin-bottom:8px}
+#confirm-5 p{margin-bottom:16px;opacity:.95}
+.confirm-image{max-width:100%;height:auto;margin-bottom:20px;border-radius:8px;display:block}
+.confirm-2-image{max-width:100%;height:auto;margin-bottom:20px;border-radius:8px;display:block}
+.confirm-3-image{max-width:100%;height:auto;margin-bottom:20px;border-radius:8px;display:block}
+.confirm-4-image{max-width:100%;height:auto;margin-bottom:20px;border-radius:8px;display:block}
+.confirm-5-image{max-width:100%;height:auto;margin-bottom:20px;border-radius:8px;display:block}
+.confirm .choice-buttons{margin-top:6px}
+#confirm-2 .choice-buttons{margin-top:6px}
+#confirm-3 .choice-buttons{margin-top:6px}
+#confirm-4 .choice-buttons{margin-top:6px}
+#confirm-5 .choice-buttons{margin-top:6px}
+.img-btn.no:hover{transform:translateY(-6px) scale(1.03);box-shadow:0 20px 40px rgba(6,182,212,0.22);filter:brightness(1.02)}
+
+.slides{display:flex;height:100%;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.slide{flex:0 0 100%;display:flex;align-items:stretch;justify-content:flex-start;color:#fff;padding:0;position:relative;background:rgba(0,0,0,0.2);backdrop-filter:blur(8px)}
+
+.slide-wrapper{display:flex;width:100%;height:100%;gap:0}
+
+.content{max-width:none;text-align:left;padding:40px}
+.content h1{font-size:clamp(1.4rem,3.6vw,2.8rem);margin-bottom:8px}
+.content p{opacity:.95;margin-bottom:16px}
+
+.content-scrollable{flex:1;overflow-y:auto;overflow-x:hidden;padding:0}
+
+.top-image{width:clamp(250px,35%,40%);aspect-ratio:1/1;display:block;overflow:hidden;border-right:1px solid rgba(255,255,255,.06);flex-shrink:0}
+.slide-image{width:100%;height:100%;object-fit:cover;display:block}
+
+.audio-toggle{display:none}
+
+.controls{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:12px;z-index:10}
+.arrow{width:48px;height:48px;border-radius:999px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:28px;display:inline-grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px);transition:background .15s}
+.arrow:hover{background:rgba(255,255,255,.18)}
+.arrow:active{transform:scale(.98)}
+
+.thank-you-btn{margin-top:16px;padding:10px 20px;background:var(--accent);color:#062024;border:0;border-radius:6px;font-weight:600;cursor:pointer;font-size:16px;transition:background .2s}
+.thank-you-btn:hover{background:#05a3b8}
+.thank-you-btn:active{transform:scale(.98)}
+
+.thank-you-text{margin-top:16px;padding:16px;background:rgba(255,255,255,0.08);border-radius:6px;border-left:3px solid var(--accent);line-height:1.6;opacity:0;max-height:0;overflow:hidden;transition:opacity .3s ease,max-height .3s ease}
+.thank-you-text.visible{opacity:1;max-height:400px;overflow-y:auto}
+.thank-you-text p{margin-bottom:12px;font-size:18px;color:#000}
+.thank-you-text p:last-child{margin-bottom:0}
+
+@media (max-width:480px){
+  .slide-wrapper{flex-direction:column}
+  .top-image{width:100%;height:200px;border-right:none;border-bottom:1px solid rgba(255,255,255,.06)}
+  .content{padding:24px;font-size:14px}
+  .content h1{font-size:1.4rem}
+  .arrow{width:44px;height:44px;font-size:24px}
+}
